@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kalkulator Statistik Deskriptif</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/base.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <strong>Portofolio Ryes</strong>
+  <a href="../index.html">Semua proyek</a>
+</header>
+<main class="wrap">
+  <h1>Kalkulator Statistik Deskriptif</h1>
+  <p class="sub">Tempel data angka, lalu lihat ukuran pemusatan, penyebaran, dan histogramnya.</p>
+
+  <div class="grid g2">
+    <section class="panel">
+      <h2>Data</h2>
+      <div class="field">
+        <label for="input">Angka (pisahkan dengan spasi, baris baru, atau titik koma)</label>
+        <textarea id="input" placeholder="Contoh: 12 15 15 18 21,5 24 30"></textarea>
+        <div class="err" id="err" role="alert"></div>
+      </div>
+      <div class="row">
+        <button class="btn" id="hitung">Hitung</button>
+        <button class="btn ghost" id="contoh">Isi data contoh</button>
+        <button class="btn ghost" id="bersih">Bersihkan</button>
+      </div>
+      <p class="note">Desimal boleh memakai koma atau titik. Varians dan simpangan baku dihitung sebagai sampel (n − 1). Kuartil memakai interpolasi linear, sama seperti QUARTILE.INC di Excel.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Hasil</h2>
+      <div id="hasil"><p class="sub">Belum ada data. Masukkan angka lalu tekan Hitung.</p></div>
+    </section>
+  </div>
+
+  <section class="panel">
+    <h2>Histogram</h2>
+    <div id="histo" class="scroll"><p class="sub">Histogram muncul setelah data dihitung.</p></div>
+  </section>
+</main>
+<footer>Dibuat dengan HTML, CSS, dan JavaScript murni.</footer>
+<script src="script.js"></script>
+</body>
+</html>

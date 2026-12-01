@@ -1,0 +1,7 @@
+.ring-row{display:grid;grid-template-columns:90px 1fr 36px;gap:8px;align-items:center;font-size:.88rem;margin-bottom:6px}
+.ring-track{background:var(--kertas);height:14px;border-radius:3px;overflow:hidden}
+.ring-bar{height:100%;background:var(--biru)}
+.ring-row.fokus .ring-bar{background:var(--aksen)}
+.ring-row.fokus span:first-child{font-weight:700}
+.hapus{background:none;border:0;color:var(--merah);cursor:pointer;font:inherit;text-decoration:underline}
+.kosong{color:var(--redup);text-align:center;padding:18px}

@@ -1,0 +1,9 @@
+.hasil-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.hasil-grid div{border:1px solid var(--garis);border-radius:4px;padding:8px 10px}
+.hasil-grid span{display:block;font-size:.78rem;color:var(--redup)}
+.hasil-grid b{font-size:1.1rem;color:var(--navy);font-variant-numeric:tabular-nums}
+svg.histo{width:100%;min-width:480px;height:auto}
+svg.histo text{font-size:11px;fill:var(--redup)}
+svg.histo .batang{fill:var(--biru)}
+svg.histo .batang:hover{fill:var(--aksen)}
+svg.histo .nilai{fill:var(--navy);font-weight:600}

@@ -1,0 +1,9 @@
+.bar-row{display:grid;grid-template-columns:96px 1fr 84px;gap:10px;align-items:center;margin-bottom:8px;font-size:.88rem}
+.bar-track{background:var(--kertas);height:22px;border-radius:3px;overflow:hidden}
+.bar{height:100%;background:#8fb3d9;transition:width .35s ease}
+.bar-row.fokus .bar{background:var(--biru)}
+.bar-row.fokus .nama{font-weight:700;color:var(--navy)}
+.bar-row .nilai{text-align:right;font-variant-numeric:tabular-nums}
+tr.fokus td{background:#fff6e0;font-weight:600}
+code{background:var(--kertas);padding:1px 5px;border-radius:3px}
+@media (max-width:520px){.bar-row{grid-template-columns:72px 1fr 70px}}

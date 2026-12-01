@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard Demografi Bali</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/base.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <strong>Portofolio Ryes</strong>
+  <a href="../index.html">Semua proyek</a>
+</header>
+<main class="wrap">
+  <h1>Dashboard Demografi Kabupaten/Kota di Bali</h1>
+  <p class="sub">Bandingkan jumlah penduduk, luas wilayah, dan kepadatan penduduk. Denpasar dan Gianyar disorot.</p>
+
+  <section class="stats" id="stats" aria-live="polite"></section>
+
+  <div class="grid g2">
+    <section class="panel">
+      <div class="row" style="justify-content:space-between;margin-bottom:12px">
+        <h2 style="margin:0">Perbandingan wilayah</h2>
+        <div class="row">
+          <label for="indikator" style="margin:0">Indikator</label>
+          <select id="indikator" style="width:auto">
+            <option value="penduduk">Jumlah penduduk (jiwa)</option>
+            <option value="luas">Luas wilayah (km²)</option>
+            <option value="kepadatan">Kepadatan (jiwa/km²)</option>
+          </select>
+        </div>
+      </div>
+      <div id="chart" role="list" aria-label="Grafik batang per kabupaten/kota"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Tabel data</h2>
+      <div class="scroll"><table>
+        <thead><tr><th>Wilayah</th><th class="num">Penduduk</th><th class="num">Luas (km²)</th><th class="num">Kepadatan</th></tr></thead>
+        <tbody id="tabel"></tbody>
+      </table></div>
+    </section>
+  </div>
+
+  <section class="panel">
+    <h2>Impor data sendiri (CSV)</h2>
+    <p class="sub" style="margin-bottom:10px">Format: <code>wilayah,penduduk,luas</code> per baris. Tempel data resmi dari bps.go.id lalu tekan Terapkan.</p>
+    <textarea id="csv" aria-label="Data CSV"></textarea>
+    <div class="row" style="margin-top:10px">
+      <button class="btn" id="terapkan">Terapkan data</button>
+      <button class="btn ghost" id="reset">Kembalikan data contoh</button>
+      <span class="err" id="csvErr" role="alert"></span>
+    </div>
+    <p class="note">Data bawaan hanyalah angka ilustrasi pendekatan untuk demonstrasi, bukan data resmi BPS. Gunakan Statistik Daerah atau Bali Dalam Angka untuk angka yang sah.</p>
+  </section>
+</main>
+<footer>Dibuat dengan HTML, CSS, dan JavaScript murni.</footer>
+<script src="script.js"></script>
+</body>
+</html>

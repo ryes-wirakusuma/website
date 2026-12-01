@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Form Pendataan Survei Rumah Tangga</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/base.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <strong>Portofolio Ryes</strong>
+  <a href="../index.html">Semua proyek</a>
+</header>
+<main class="wrap">
+  <h1>Form Pendataan Survei Rumah Tangga</h1>
+  <p class="sub">Simulasi entri data lapangan: validasi langsung, penyimpanan di peramban, ringkasan otomatis, dan ekspor CSV.</p>
+
+  <section class="stats" id="stats" aria-live="polite"></section>
+
+  <div class="grid g2">
+    <section class="panel">
+      <h2>Entri responden</h2>
+      <form id="form" novalidate>
+        <div class="field">
+          <label for="wilayah">Kabupaten/Kota</label>
+          <select id="wilayah" name="wilayah" required>
+            <option value="">Pilih wilayah</option>
+            <option>Denpasar</option><option>Gianyar</option><option>Badung</option>
+            <option>Tabanan</option><option>Klungkung</option><option>Bangli</option>
+            <option>Karangasem</option><option>Buleleng</option><option>Jembrana</option>
+          </select>
+          <div class="err" data-for="wilayah"></div>
+        </div>
+        <div class="field">
+          <label for="kecamatan">Kecamatan</label>
+          <input id="kecamatan" name="kecamatan" type="text" autocomplete="off" required>
+          <div class="err" data-for="kecamatan"></div>
+        </div>
+        <div class="field">
+          <label for="art">Jumlah anggota rumah tangga</label>
+          <input id="art" name="art" type="number" min="1" max="20" inputmode="numeric" required>
+          <div class="err" data-for="art"></div>
+        </div>
+        <div class="field">
+          <label for="umur">Umur kepala rumah tangga</label>
+          <input id="umur" name="umur" type="number" min="15" max="110" inputmode="numeric" required>
+          <div class="err" data-for="umur"></div>
+        </div>
+        <div class="field">
+          <label for="pendidikan">Pendidikan terakhir kepala rumah tangga</label>
+          <select id="pendidikan" name="pendidikan" required>
+            <option value="">Pilih pendidikan</option>
+            <option>Tidak/belum tamat SD</option><option>SD/sederajat</option>
+            <option>SMP/sederajat</option><option>SMA/sederajat</option>
+            <option>Diploma/Sarjana</option>
+          </select>
+          <div class="err" data-for="pendidikan"></div>
+        </div>
+        <div class="field">
+          <label for="pengeluaran">Pengeluaran rumah tangga per bulan (Rp)</label>
+          <input id="pengeluaran" name="pengeluaran" type="number" min="0" step="1000" inputmode="numeric" required>
+          <div class="err" data-for="pengeluaran"></div>
+        </div>
+        <div class="row">
+          <button class="btn" type="submit">Simpan responden</button>
+          <button class="btn ghost" type="button" id="contoh">Isi 8 data contoh</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>Ringkasan per wilayah</h2>
+      <div id="ringkasan"></div>
+      <div class="row" style="margin-top:14px">
+        <button class="btn ghost" id="ekspor">Unduh CSV</button>
+        <button class="btn danger" id="hapusSemua">Hapus semua</button>
+      </div>
+    </section>
+  </div>
+
+  <section class="panel">
+    <h2>Data tersimpan</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>Kode</th><th>Wilayah</th><th>Kecamatan</th><th class="num">ART</th><th class="num">Umur KRT</th><th>Pendidikan</th><th class="num">Pengeluaran</th><th></th></tr></thead>
+      <tbody id="tabel"></tbody>
+    </table></div>
+    <p class="note">Data hanya tersimpan di peramban ini (localStorage) dan tidak dikirim ke server. Formulir sengaja tidak meminta nama atau NIK demi privasi responden.</p>
+  </section>
+</main>
+<footer>Dibuat dengan HTML, CSS, dan JavaScript murni.</footer>
+<script src="script.js"></script>
+</body>
+</html>
